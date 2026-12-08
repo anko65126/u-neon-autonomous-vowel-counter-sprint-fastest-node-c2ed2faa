@@ -12,10 +12,13 @@ const table = new Uint8Array(256);
 for (const b of [97, 101, 105, 111, 117, 65, 69, 73, 79, 85]) table[b] = 1;
 table[10] = 2;
 
-const name = readdirSync('/input').find((f) => f.endsWith('.in'));
+const inputDir = process.env.MAKEFUN_INPUT_DIR ?? '/input';
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+const name = readdirSync(inputDir).find((f) => f.endsWith('.in'));
 if (name === undefined) process.exit(1);
 
-const buf = readFileSync('/input/' + name);
+const buf = readFileSync(inputDir + '/' + name);
 
 let vowels = 0;
 let bareLines = 0;
@@ -31,4 +34,4 @@ if (buf.length > 0 && buf[buf.length - 1] !== 10) {
   bareLines += lineHasVowel ^ 1;
 }
 
-writeFileSync('/output/' + name.slice(0, -3) + '.out', vowels + '\n' + bareLines + '\n');
+writeFileSync(outputDir + '/' + name.slice(0, -3) + '.out', vowels + '\n' + bareLines + '\n');
